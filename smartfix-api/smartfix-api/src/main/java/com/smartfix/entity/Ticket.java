@@ -53,6 +53,10 @@ public class Ticket {
 
     private LocalDateTime updatedAt;
 
+    private LocalDateTime deadline;
+
+    private boolean overdue = false;
+
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();

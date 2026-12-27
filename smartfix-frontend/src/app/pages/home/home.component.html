@@ -1,0 +1,830 @@
+<div class="landing">
+
+  <!-- ================= HEADER ================= -->
+
+  <header class="site-header">
+    <div class="container navbar">
+
+      <a routerLink="/" class="brand">
+        <span class="brand-icon">
+          <lucide-icon name="zap" [size]="24"></lucide-icon>
+        </span>
+        <span>Smart<span class="brand-blue">Fix.</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a class="nav-active" href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a routerLink="/login" class="nav-login">Login</a>
+
+        <a routerLink="/register"
+           class="button button-primary button-sm">
+          Get Started
+          <lucide-icon name="arrow-up-right" [size]="15">
+          </lucide-icon>
+        </a>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-toggle"
+        [attr.aria-label]="menuOpen ? 'Close menu' : 'Open menu'"
+        [attr.aria-expanded]="menuOpen"
+        (click)="toggleMenu()">
+
+        <lucide-icon
+          [name]="menuOpen ? 'x' : 'menu'"
+          [size]="26">
+        </lucide-icon>
+
+      </button>
+
+    </div>
+
+    @if (menuOpen) {
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#home" (click)="closeMenu()">Home</a>
+        <a href="#features" (click)="closeMenu()">Features</a>
+        <a href="#about" (click)="closeMenu()">About</a>
+        <a routerLink="/login" (click)="closeMenu()">Login</a>
+
+        <a routerLink="/register" (click)="closeMenu()">
+          Get Started
+          <lucide-icon name="arrow-right" [size]="16">
+          </lucide-icon>
+        </a>
+      </nav>
+    }
+
+  </header>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero-section" id="home">
+
+      <div class="hero-glow"></div>
+
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+
+          <div class="eyebrow-pill">
+            <span class="eyebrow-icon">
+              <lucide-icon name="zap" [size]="13">
+              </lucide-icon>
+            </span>
+
+            A smarter way to support your team
+
+            <lucide-icon name="arrow-right" [size]="13">
+            </lucide-icon>
+          </div>
+
+          <h1>
+            IT Support<br>
+            Management,<br>
+            <span>Made Simple.</span>
+          </h1>
+
+          <p>
+            Manage support tickets, coordinate technicians
+            and resolve IT issues faster with one
+            centralized platform.
+          </p>
+
+          <div class="hero-buttons">
+
+            <a routerLink="/register"
+               class="button button-primary">
+              Get Started
+              <lucide-icon name="arrow-right" [size]="17">
+              </lucide-icon>
+            </a>
+
+            <a routerLink="/login"
+               class="button button-secondary">
+              Login
+              <lucide-icon name="arrow-up-right" [size]="16">
+              </lucide-icon>
+            </a>
+
+          </div>
+
+          <div class="hero-notes">
+            <span>
+              <lucide-icon name="check" [size]="15"></lucide-icon>
+              Simple to get started
+            </span>
+
+            <span>
+              <lucide-icon name="check" [size]="15"></lucide-icon>
+              Built for your whole team
+            </span>
+          </div>
+
+        </div>
+
+        <!-- ============== DASHBOARD PREVIEW ============== -->
+
+        <div class="dashboard-preview"
+             aria-label="Illustrative SmartFix dashboard">
+
+          <div class="browser-bar">
+
+            <div class="browser-dots">
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+
+            <div class="browser-address">
+              <lucide-icon name="lock-keyhole" [size]="9">
+              </lucide-icon>
+              app.smartfix.io
+            </div>
+
+            <lucide-icon name="ellipsis" [size]="14">
+            </lucide-icon>
+
+          </div>
+
+          <div class="dashboard-layout">
+
+            <aside class="dashboard-sidebar">
+
+              <div class="dashboard-brand">
+                <span class="mini-brand-icon">
+                  <lucide-icon name="zap" [size]="17">
+                  </lucide-icon>
+                </span>
+
+                Smart<span class="brand-blue">Fix.</span>
+              </div>
+
+              <span class="sidebar-label">WORKSPACE</span>
+
+              <div class="sidebar-item active">
+                <lucide-icon name="layout-dashboard" [size]="15">
+                </lucide-icon>
+                Overview
+              </div>
+
+              <div class="sidebar-item">
+                <lucide-icon name="ticket" [size]="15">
+                </lucide-icon>
+                Tickets
+                <span class="sidebar-count">24</span>
+              </div>
+
+              <div class="sidebar-item">
+                <lucide-icon name="users" [size]="15">
+                </lucide-icon>
+                Technicians
+              </div>
+
+              <div class="sidebar-item">
+                <lucide-icon name="chart-no-axes-column"
+                             [size]="15">
+                </lucide-icon>
+                Reports
+              </div>
+
+            </aside>
+
+            <div class="dashboard-main">
+
+              <div class="dashboard-topbar">
+
+                <div class="breadcrumb">
+                  Workspace
+                  <span>/</span>
+                  <strong>Overview</strong>
+                </div>
+
+                <div class="dashboard-actions">
+                  <lucide-icon name="search" [size]="15">
+                  </lucide-icon>
+
+                  <lucide-icon name="bell" [size]="15">
+                  </lucide-icon>
+
+                  <span class="avatar">AC</span>
+                </div>
+
+              </div>
+
+              <div class="dashboard-content">
+
+                <div class="dashboard-heading">
+
+                  <div>
+                    <h3>Support overview ☀️</h3>
+                    <p>
+                      Here's what's happening with your
+                      IT support today.
+                    </p>
+                  </div>
+
+                  <span class="period-select">
+                    Last 30 days
+                    <lucide-icon name="chevron-down" [size]="12">
+                    </lucide-icon>
+                  </span>
+
+                </div>
+
+                <!-- Statistics -->
+
+                <div class="statistics-grid">
+
+                  @for (stat of statistics; track stat.label) {
+
+                    <div class="stat-card">
+
+                      <div class="stat-top">
+                        <span>{{ stat.label }}</span>
+
+                        <span class="stat-icon"
+                              [ngClass]="stat.color">
+                          <lucide-icon
+                            [name]="stat.icon"
+                            [size]="13">
+                          </lucide-icon>
+                        </span>
+                      </div>
+
+                      <strong>{{ stat.value }}</strong>
+
+                      <small [class.positive]="stat.color !== 'amber'">
+                        {{ stat.note }}
+                      </small>
+
+                    </div>
+
+                  }
+
+                </div>
+
+                <!-- Charts -->
+
+                <div class="dashboard-charts">
+
+                  <div class="chart-card">
+
+                    <div class="chart-header">
+                      <h4>Ticket activity</h4>
+
+                      <div class="chart-legend">
+                        <span>
+                          <i class="legend-blue"></i> Created
+                        </span>
+                        <span>
+                          <i class="legend-green"></i> Resolved
+                        </span>
+                      </div>
+                    </div>
+
+                    <svg
+                      class="activity-chart"
+                      viewBox="0 0 340 160"
+                      role="img"
+                      aria-label="Illustrative ticket activity chart">
+
+                      <defs>
+                        <linearGradient id="chartGradient"
+                                        x1="0" y1="0"
+                                        x2="0" y2="1">
+                          <stop offset="0%"
+                                stop-color="#2563eb"
+                                stop-opacity=".2"/>
+                          <stop offset="100%"
+                                stop-color="#2563eb"
+                                stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+
+                      <g stroke="#e5e7eb" stroke-width="1">
+                        <line x1="25" y1="20" x2="335" y2="20"/>
+                        <line x1="25" y1="55" x2="335" y2="55"/>
+                        <line x1="25" y1="90" x2="335" y2="90"/>
+                        <line x1="25" y1="125" x2="335" y2="125"/>
+                      </g>
+
+                      <g fill="#9ca3af" font-size="9">
+                        <text x="4" y="24">40</text>
+                        <text x="4" y="59">30</text>
+                        <text x="4" y="94">20</text>
+                        <text x="4" y="129">10</text>
+
+                        <text x="25" y="150">Jun 1</text>
+                        <text x="95" y="150">Jun 5</text>
+                        <text x="165" y="150">Jun 10</text>
+                        <text x="235" y="150">Jun 20</text>
+                        <text x="305" y="150">Jun 25</text>
+                      </g>
+
+                      <path
+                        d="M25 110
+                           C50 110 55 65 85 82
+                           S120 108 145 58
+                           S180 80 205 47
+                           S240 80 265 42
+                           S295 48 310 18
+                           S325 32 335 12
+                           L335 125 L25 125 Z"
+                        fill="url(#chartGradient)"/>
+
+                      <path
+                        d="M25 110
+                           C50 110 55 65 85 82
+                           S120 108 145 58
+                           S180 80 205 47
+                           S240 80 265 42
+                           S295 48 310 18
+                           S325 32 335 12"
+                        fill="none"
+                        stroke="#2563eb"
+                        stroke-width="2.8"
+                        stroke-linecap="round"/>
+
+                      <path
+                        d="M25 122
+                           C55 125 55 95 85 110
+                           S120 115 145 92
+                           S180 108 205 86
+                           S240 105 265 75
+                           S305 85 335 58"
+                        fill="none"
+                        stroke="#059669"
+                        stroke-width="2"
+                        stroke-dasharray="4 4"
+                        stroke-linecap="round"/>
+
+                    </svg>
+
+                  </div>
+
+                  <div class="chart-card resolution-card">
+
+                    <h4>Resolution rate</h4>
+
+                    <div class="resolution-ring">
+                      <div class="ring-center">
+                        <strong>96%</strong>
+                        <small>Resolved on time</small>
+                      </div>
+                    </div>
+
+                    <span class="resolution-note">
+                      ↗ 8% this month
+                    </span>
+
+                  </div>
+
+                </div>
+
+                <!-- Recent tickets -->
+
+                <div class="recent-tickets">
+
+                  <div class="recent-header">
+                    <h4>Recent tickets</h4>
+                    <span>View all ↗</span>
+                  </div>
+
+                  <table>
+
+                    <thead>
+                      <tr>
+                        <th>Ticket</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                        <th>Assignee</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+
+                      @for (ticket of recentTickets; track ticket.id) {
+
+                        <tr>
+
+                          <td>
+                            <small>{{ ticket.id }}</small>
+                            <strong>{{ ticket.title }}</strong>
+                            <small>{{ ticket.category }}</small>
+                          </td>
+
+                          <td>
+                            <span
+                              class="ticket-status"
+                              [class.status-progress]="ticket.status === 'In progress'"
+                              [class.status-open]="ticket.status === 'Open'"
+                              [class.status-resolved]="ticket.status === 'Resolved'">
+
+                              {{ ticket.status }}
+
+                            </span>
+                          </td>
+
+                          <td>
+                            <span
+                              class="ticket-priority"
+                              [class.priority-high]="ticket.priority === 'High'"
+                              [class.priority-medium]="ticket.priority === 'Medium'"
+                              [class.priority-low]="ticket.priority === 'Low'">
+
+                              • {{ ticket.priority }}
+
+                            </span>
+                          </td>
+
+                          <td>
+                            <span class="avatar">
+                              {{ ticket.assignee }}
+                            </span>
+                          </td>
+
+                        </tr>
+
+                      }
+
+                    </tbody>
+
+                  </table>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="container hero-bottom">
+
+        <span class="small-dots">
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+
+        Less friction. Faster resolutions. Happier teams.
+
+      </div>
+
+    </section>
+
+    <!-- ================= TRUSTED SECTION ================= -->
+
+    <section class="trusted-section">
+
+      <div class="container">
+
+        <p>ONE PLATFORM. A MORE CONNECTED WORKPLACE.</p>
+
+        <div class="company-logos">
+
+          @for (company of companies; track company.name) {
+
+            <span>
+              <lucide-icon [name]="company.icon" [size]="28">
+              </lucide-icon>
+              {{ company.name }}
+            </span>
+
+          }
+
+        </div>
+
+        <small>
+          Illustrative organizations · Built for teams of every size
+        </small>
+
+      </div>
+
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+
+    <section class="features-section section-space" id="features">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="overline">
+            EVERYTHING YOUR TEAM NEEDS
+          </span>
+
+          <h2>Great support starts with the right tools.</h2>
+
+          <p>
+            From the first request to the final resolution,
+            keep your IT support
+            <br class="desktop-break">
+            organized, connected and moving forward.
+          </p>
+
+        </div>
+
+        <div class="feature-grid">
+
+          @for (feature of features; track feature.title) {
+
+            <article class="feature-card">
+
+              <div class="feature-icon"
+                   [ngClass]="feature.color">
+
+                <lucide-icon
+                  [name]="feature.icon"
+                  [size]="23"
+                  [strokeWidth]="1.7">
+                </lucide-icon>
+
+              </div>
+
+              <h3>{{ feature.title }}</h3>
+
+              <p>{{ feature.text }}</p>
+
+              <span class="feature-note">
+
+                {{ feature.note }}
+
+                <lucide-icon name="arrow-up-right" [size]="15">
+                </lucide-icon>
+
+              </span>
+
+            </article>
+
+          }
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+
+    <section class="how-section section-space">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="overline">
+            A CLEAR PATH TO RESOLUTION
+          </span>
+
+          <h2>Less complexity. More progress.</h2>
+
+          <p>Getting the help you need should be this simple.</p>
+
+        </div>
+
+        <div class="steps-grid">
+
+          @for (step of steps; track step.number) {
+
+            <article class="step">
+
+              <div class="step-icon">
+
+                <lucide-icon [name]="step.icon" [size]="27">
+                </lucide-icon>
+
+                <span>{{ step.number }}</span>
+
+              </div>
+
+              <h3>{{ step.title }}</h3>
+
+              <p>{{ step.text }}</p>
+
+            </article>
+
+          }
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+
+    <section class="about-section section-space" id="about">
+
+      <div class="container about-grid">
+
+        <div class="about-art">
+
+          <div class="connection-line line-one"></div>
+          <div class="connection-line line-two"></div>
+          <div class="connection-line line-three"></div>
+
+          <div class="central-brand">
+            <lucide-icon name="zap" [size]="44">
+            </lucide-icon>
+          </div>
+
+          <div class="person-node node-one">
+            <lucide-icon name="users" [size]="25">
+            </lucide-icon>
+            <span>Employees</span>
+          </div>
+
+          <div class="person-node node-two">
+            <lucide-icon name="ticket" [size]="25">
+            </lucide-icon>
+            <span>Technicians</span>
+          </div>
+
+          <div class="person-node node-three">
+            <lucide-icon name="shield-check" [size]="25">
+            </lucide-icon>
+            <span>Administrators</span>
+          </div>
+
+          <div class="connection-badge">
+            <span></span>
+            Everyone, connected.
+          </div>
+
+        </div>
+
+        <div class="about-copy">
+
+          <span class="overline">
+            SUPPORT THAT BRINGS PEOPLE TOGETHER
+          </span>
+
+          <h2>
+            One place.<br>
+            A better way to work.
+          </h2>
+
+          <p>
+            SmartFix connects employees, technicians and
+            administrators in one centralized IT support solution.
+          </p>
+
+          <p>
+            Replace scattered emails and missed updates with
+            clear communication, shared visibility and a simpler
+            way to get things done.
+          </p>
+
+          <div class="about-points">
+
+            <span>
+              <lucide-icon name="circle-check" [size]="19">
+              </lucide-icon>
+              Clear communication, at every step
+            </span>
+
+            <span>
+              <lucide-icon name="circle-check" [size]="19">
+              </lucide-icon>
+              Less downtime, more productive teams
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= CALL TO ACTION ================= -->
+
+    <section class="cta-section">
+
+      <div class="container cta-card">
+
+        <div class="cta-orbit orbit-one"></div>
+        <div class="cta-orbit orbit-two"></div>
+
+        <div class="cta-content">
+
+          <span class="cta-label">
+            <lucide-icon name="zap" [size]="14"></lucide-icon>
+            BETTER SUPPORT STARTS HERE
+          </span>
+
+          <h2>Ready to simplify your IT support?</h2>
+
+          <p>
+            Start managing your support requests
+            more efficiently with SmartFix.
+          </p>
+
+          <a routerLink="/register"
+             class="button button-inverse">
+
+            Get Started
+
+            <lucide-icon name="arrow-right" [size]="17">
+            </lucide-icon>
+
+          </a>
+
+          <small>A simpler workday is just a click away.</small>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer class="site-footer">
+
+    <div class="container">
+
+      <div class="footer-top">
+
+        <div>
+
+          <a routerLink="/" class="brand">
+
+            <span class="brand-icon">
+              <lucide-icon name="zap" [size]="24">
+              </lucide-icon>
+            </span>
+
+            <span>Smart<span class="brand-blue">Fix.</span></span>
+
+          </a>
+
+          <p>
+            Smarter IT support.<br>
+            Stronger, more connected teams.
+          </p>
+
+        </div>
+
+        <div class="footer-links">
+
+          <div>
+            <h4>Explore</h4>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+          </div>
+
+          <div>
+            <h4>Get started</h4>
+            <a routerLink="/login">Login</a>
+            <a routerLink="/register">Create an account</a>
+          </div>
+
+          <div>
+            <h4>Get in touch</h4>
+            <span>hello&#64;smartfix.example</span>
+            <small>Contact placeholder</small>
+            <span class="footer-location">
+              Built for a better workday.
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <span>
+          © {{ currentYear }} SmartFix. All rights reserved.
+        </span>
+
+        <span>
+          Made to make IT simple.
+          <lucide-icon name="zap" [size]="13"></lucide-icon>
+        </span>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</div>

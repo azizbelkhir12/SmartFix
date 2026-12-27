@@ -1,0 +1,520 @@
+<main class="auth-page">
+  <!-- ================= LEFT SIDE ================= -->
+
+  <section class="auth-story">
+    <!-- SmartFix branding -->
+
+    <a routerLink="/" class="brand brand-light">
+      <span class="brand-icon">
+        <lucide-icon name="zap" [size]="24"></lucide-icon>
+      </span>
+
+      <span>Smart<span class="brand-accent">Fix.</span></span>
+    </a>
+
+    <div class="auth-story-content">
+      <div class="auth-story-badge">
+        <lucide-icon name="zap" [size]="14"></lucide-icon>
+        BETTER TOGETHER
+      </div>
+
+      <h2>
+        Great teams deserve<br />
+        <span>great IT support.</span>
+      </h2>
+
+      <p class="story-description">
+        Less time troubleshooting.<br />
+        More time doing what you do best.
+      </p>
+
+      <!-- ================= ILLUSTRATION ================= -->
+
+      <div class="auth-illustration">
+        <div class="auth-ticket">
+          <div class="auth-ticket-heading">
+            <span class="feature-icon blue">
+              <lucide-icon name="ticket" [size]="20"> </lucide-icon>
+            </span>
+
+            <div>
+              <strong>Support, without the friction.</strong>
+              <small>Everything you need. One place.</small>
+            </div>
+
+            <span class="ticket-mini-dots">···</span>
+          </div>
+
+          <div class="auth-ticket-line">
+            <span>
+              <i class="auth-status-dot"></i>
+              New request received
+            </span>
+
+            <span>Just now</span>
+          </div>
+
+          <div class="auth-ticket-progress">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="auth-ticket-bottom">
+            <span>
+              <lucide-icon name="users" [size]="15"> </lucide-icon>
+              Your team is on it
+            </span>
+
+            <span class="mini-avatars">
+              <i>JD</i>
+              <i>AK</i>
+              <i>+2</i>
+            </span>
+          </div>
+        </div>
+
+        <div class="auth-resolved">
+          <span class="resolved-icon">
+            <lucide-icon name="circle-check" [size]="21"> </lucide-icon>
+          </span>
+
+          <div>
+            <strong>Problem solved.</strong>
+            <small>Back to a better workday.</small>
+          </div>
+
+          <lucide-icon name="check" [size]="16"> </lucide-icon>
+        </div>
+      </div>
+
+      <!-- Benefits -->
+
+      <div class="auth-benefits">
+        <span>
+          <lucide-icon name="check" [size]="17"></lucide-icon>
+          Every request, organized
+        </span>
+
+        <span>
+          <lucide-icon name="check" [size]="17"></lucide-icon>
+          Everyone, connected
+        </span>
+
+        <span>
+          <lucide-icon name="check" [size]="17"></lucide-icon>
+          Every resolution, tracked
+        </span>
+      </div>
+    </div>
+
+    <div class="auth-story-footer">
+      <lucide-icon name="shield-check" [size]="16"> </lucide-icon>
+
+      Designed for a more productive workplace.
+    </div>
+  </section>
+
+  <!-- ================= RIGHT SIDE ================= -->
+
+  <section class="auth-form-side">
+    <div class="auth-top">
+      <a routerLink="/" class="back-home">
+        <lucide-icon name="arrow-left" [size]="16"> </lucide-icon>
+
+        Back to home
+      </a>
+
+      <div class="auth-mobile-brand">
+        <a routerLink="/" class="brand">
+          <span class="brand-icon">
+            <lucide-icon name="zap" [size]="22"></lucide-icon>
+          </span>
+
+          <span>Smart<span class="brand-accent">Fix.</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="auth-form-container" [class.signup-form]="signup">
+      <div class="auth-form-icon">
+        <lucide-icon [name]="signup ? 'users' : 'lock-keyhole'" [size]="24">
+        </lucide-icon>
+      </div>
+
+      <h1>
+        {{ signup ? "Create your account" : "Welcome back" }}
+      </h1>
+
+      <p class="auth-subtitle">
+        {{
+          signup
+            ? "A simpler way to support your team starts here."
+            : "Log in to a more connected, productive workday."
+        }}
+      </p>
+
+      <!-- ================= AUTH FORM ================= -->
+
+      <form [formGroup]="authForm" (ngSubmit)="submit()" novalidate>
+        <!-- First name and last name -->
+
+        @if (signup) {
+          <div class="name-row">
+            <div class="form-field">
+              <label for="firstName">First name</label>
+
+              <div class="input-wrap" [class.invalid]="getError('firstName')">
+                <input
+                  id="firstName"
+                  type="text"
+                  formControlName="firstName"
+                  placeholder="Alex"
+                  autocomplete="given-name"
+                  [attr.aria-invalid]="!!getError('firstName')"
+                  [attr.aria-describedby]="
+                    getError('firstName') ? 'firstName-error' : null
+                  "
+                />
+              </div>
+
+              @if (getError("firstName")) {
+                <p class="field-error" id="firstName-error">
+                  {{ getError("firstName") }}
+                </p>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="lastName">Last name</label>
+
+              <div class="input-wrap" [class.invalid]="getError('lastName')">
+                <input
+                  id="lastName"
+                  type="text"
+                  formControlName="lastName"
+                  placeholder="Carter"
+                  autocomplete="family-name"
+                  [attr.aria-invalid]="!!getError('lastName')"
+                  [attr.aria-describedby]="
+                    getError('lastName') ? 'lastName-error' : null
+                  "
+                />
+              </div>
+
+              @if (getError("lastName")) {
+                <p class="field-error" id="lastName-error">
+                  {{ getError("lastName") }}
+                </p>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Email -->
+
+        <div class="form-field">
+          <label for="email">Email address</label>
+
+          <div class="input-wrap" [class.invalid]="getError('email')">
+            <lucide-icon name="mail" [size]="17"> </lucide-icon>
+
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="you@company.com"
+              autocomplete="email"
+              [attr.aria-invalid]="!!getError('email')"
+              [attr.aria-describedby]="getError('email') ? 'email-error' : null"
+            />
+          </div>
+
+          @if (getError("email")) {
+            <p class="field-error" id="email-error">
+              {{ getError("email") }}
+            </p>
+          }
+        </div>
+
+        <!-- Password -->
+
+        <div class="form-field">
+          <label for="password">Password</label>
+
+          <div class="input-wrap" [class.invalid]="getError('password')">
+            <lucide-icon name="lock-keyhole" [size]="17"> </lucide-icon>
+
+            <input
+              id="password"
+              [type]="visible ? 'text' : 'password'"
+              formControlName="password"
+              [placeholder]="
+                signup ? 'Create a password' : 'Enter your password'
+              "
+              [attr.autocomplete]="signup ? 'new-password' : 'current-password'"
+              [attr.aria-invalid]="!!getError('password')"
+              [attr.aria-describedby]="
+                getError('password') ? 'password-error' : null
+              "
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              [attr.aria-label]="visible ? 'Hide password' : 'Show password'"
+              (click)="togglePassword()"
+            >
+              <lucide-icon [name]="visible ? 'eye-off' : 'eye'" [size]="18">
+              </lucide-icon>
+            </button>
+          </div>
+
+          @if (getError("password")) {
+            <p class="field-error" id="password-error">
+              {{ getError("password") }}
+            </p>
+          }
+        </div>
+
+        <!-- Confirm password -->
+
+        @if (signup) {
+          <div class="form-field">
+            <label for="confirmPassword"> Confirm password </label>
+
+            <div
+              class="input-wrap"
+              [class.invalid]="getError('confirmPassword')"
+            >
+              <lucide-icon name="lock-keyhole" [size]="17"> </lucide-icon>
+
+              <input
+                id="confirmPassword"
+                [type]="confirmVisible ? 'text' : 'password'"
+                formControlName="confirmPassword"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+                [attr.aria-invalid]="!!getError('confirmPassword')"
+                [attr.aria-describedby]="
+                  getError('confirmPassword') ? 'confirmPassword-error' : null
+                "
+              />
+
+              <button
+                type="button"
+                class="password-toggle"
+                [attr.aria-label]="
+                  confirmVisible
+                    ? 'Hide confirm password'
+                    : 'Show confirm password'
+                "
+                (click)="toggleConfirmPassword()"
+              >
+                <lucide-icon
+                  [name]="confirmVisible ? 'eye-off' : 'eye'"
+                  [size]="18"
+                >
+                </lucide-icon>
+              </button>
+            </div>
+
+            @if (getError("confirmPassword")) {
+              <p class="field-error" id="confirmPassword-error">
+                {{ getError("confirmPassword") }}
+              </p>
+            }
+          </div>
+        }
+
+        <!-- ================= FORM OPTIONS ================= -->
+
+        @if (signup) {
+          <div class="terms-row">
+            <input
+              id="terms"
+              type="checkbox"
+              formControlName="terms"
+              [attr.aria-invalid]="!!getError('terms')"
+              [attr.aria-describedby]="getError('terms') ? 'terms-error' : null"
+            />
+
+            <div>
+              <label for="terms">I agree to the</label>
+
+              <button type="button" class="text-button" (click)="openTerms()">
+                terms and conditions</button
+              >.
+            </div>
+          </div>
+
+          @if (getError("terms")) {
+            <p class="field-error" id="terms-error">
+              {{ getError("terms") }}
+            </p>
+          }
+        } @else {
+          <div class="login-options">
+            <div class="remember-me">
+              <input id="remember" type="checkbox" formControlName="remember" />
+
+              <label for="remember">Remember me</label>
+            </div>
+
+            <button
+              type="button"
+              class="text-button"
+              (click)="openForgotPassword()"
+            >
+              Forgot password?
+            </button>
+          </div>
+        }
+
+        <!-- Submit button -->
+
+        @if (serverError) {
+          <div class="server-error" role="alert">
+            <span>{{ serverError }}</span>
+          </div>
+        }
+
+        <button
+          class="button button-primary auth-submit"
+          type="submit"
+          [disabled]="loading"
+        >
+          @if (loading) {
+            <span class="loading-spinner"></span>
+
+            {{ signup ? "Creating account..." : "Logging in..." }}
+          } @else {
+            {{ signup ? "Create Account" : "Login" }}
+
+            <lucide-icon name="arrow-right" [size]="17"> </lucide-icon>
+          }
+        </button>
+        
+      </form>
+
+      <!-- ================= SWITCH AUTH PAGE ================= -->
+
+      <div class="auth-divider">
+        <span></span>
+
+        {{ signup ? "ALREADY PART OF THE TEAM?" : "NEW TO SMARTFIX?" }}
+
+        <span></span>
+      </div>
+
+      <p class="auth-switch">
+        {{ signup ? "Already have an account?" : "Don’t have an account?" }}
+
+        <a [routerLink]="signup ? '/login' : '/register'">
+          {{ signup ? "Login" : "Create an account" }}
+
+          <lucide-icon name="arrow-right" [size]="13"> </lucide-icon>
+        </a>
+      </p>
+
+      
+    </div>
+
+    <div class="auth-form-footer">
+      © {{ currentYear }} SmartFix. All rights reserved.
+    </div>
+  </section>
+</main>
+
+<!-- ================= FORGOT PASSWORD DIALOG ================= -->
+
+@if (forgotOpen) {
+  <div
+    class="dialog-overlay"
+    (click)="closeForgotPassword()"
+    (keydown.escape)="closeForgotPassword()"
+  >
+    <section
+      class="dialog-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="forgot-title"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        type="button"
+        class="dialog-close"
+        aria-label="Close dialog"
+        (click)="closeForgotPassword()"
+      >
+        <lucide-icon name="x" [size]="20"></lucide-icon>
+      </button>
+
+      <div class="dialog-icon">
+        <lucide-icon name="lock-keyhole" [size]="25"> </lucide-icon>
+      </div>
+
+      <h2 id="forgot-title">Password reset preview</h2>
+
+      <p>
+        This is a frontend-only prototype. Password reset emails are not
+        available yet, and no account information is stored.
+      </p>
+
+      <button
+        type="button"
+        class="button button-primary"
+        (click)="closeForgotPassword()"
+      >
+        Back to login
+      </button>
+    </section>
+  </div>
+}
+
+<!-- ================= TERMS DIALOG ================= -->
+
+@if (termsOpen) {
+  <div
+    class="dialog-overlay"
+    (click)="closeTerms()"
+    (keydown.escape)="closeTerms()"
+  >
+    <section
+      class="dialog-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="terms-title"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        type="button"
+        class="dialog-close"
+        aria-label="Close dialog"
+        (click)="closeTerms()"
+      >
+        <lucide-icon name="x" [size]="20"></lucide-icon>
+      </button>
+
+      <div class="dialog-icon">
+        <lucide-icon name="shield-check" [size]="25"> </lucide-icon>
+      </div>
+
+      <h2 id="terms-title">Terms and conditions — preview</h2>
+
+      <p>
+        These are placeholder terms for the SmartFix prototype. No account is
+        created and no personal data is stored by these forms. Final terms must
+        be supplied before real registration is enabled.
+      </p>
+
+      <button
+        type="button"
+        class="button button-primary"
+        (click)="closeTerms()"
+      >
+        Got it
+      </button>
+    </section>
+  </div>
+}

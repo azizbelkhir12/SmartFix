@@ -1,4 +1,5 @@
 package com.smartfix.entity;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import com.smartfix.enums.Role;
 import jakarta.persistence.*;
@@ -28,6 +29,7 @@ public class User {
     @Column(nullable = false, unique = true, length = 150)
     private String email;
 
+    @JsonIgnore
     @Column(nullable = false)
     private String password;
 
