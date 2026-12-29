@@ -1,4 +1,4 @@
-package com.smartfix.dto.auth;
+package com.smartfix.dto;
 
 public record CategoryResponse(
         Long id,

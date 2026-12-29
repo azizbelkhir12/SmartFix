@@ -2,6 +2,7 @@ package com.smartfix.config;
 
 import com.smartfix.security.CustomUserDetailsService;
 import com.smartfix.security.JwtAuthenticationFilter;
+import jakarta.servlet.DispatcherType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
@@ -51,6 +52,9 @@ public class SecurityConfig {
                 ))
 
                 .authorizeHttpRequests(auth -> auth
+
+                        .dispatcherTypeMatchers(DispatcherType.ERROR)
+                        .permitAll()
 
                         .requestMatchers(
                                 HttpMethod.POST,

@@ -1,0 +1,49 @@
+.ws-profile-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.ws-profile-summary {
+  align-self: start;
+}
+
+.ws-profile-avatar {
+  display: grid;
+  place-items: center;
+}
+
+.ws-profile-email {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ws-profile-email lucide-icon {
+  position: absolute;
+  left: 14px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.ws-profile-email input {
+  width: 100%;
+  padding-left: 42px;
+}
+
+.ws-field input[readonly] {
+  background: #f8fafc;
+  color: #64748b;
+  cursor: default;
+}
+
+@media (max-width: 768px) {
+  .ws-profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ws-profile-summary {
+    width: 100%;
+  }
+}

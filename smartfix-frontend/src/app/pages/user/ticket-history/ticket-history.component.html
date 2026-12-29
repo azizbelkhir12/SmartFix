@@ -1,0 +1,328 @@
+<!-- PAGE HEADING -->
+
+<div class="ws-page-heading">
+
+  <div>
+
+    <div class="ws-eyebrow">
+      THE COMPLETE PICTURE
+    </div>
+
+    <h1>Ticket History</h1>
+
+    <p>
+      Every request, every intervention, every resolution.
+      All in one place.
+    </p>
+
+  </div>
+
+</div>
+
+
+<section class="ws-card">
+
+  <!-- CARD HEADING -->
+
+  <div class="ws-card-heading">
+
+    <div>
+
+      <h2>
+        Workspace activity
+
+        @if (!loading && !loadError) {
+          <span class="ws-count">
+            {{ events.length }}
+          </span>
+        }
+      </h2>
+
+      <p>Your support journey, most recent first</p>
+
+    </div>
+
+    <lucide-icon
+      name="history"
+      [size]="20">
+    </lucide-icon>
+
+  </div>
+
+
+  <!-- LOADING STATE -->
+
+  @if (loading) {
+
+    <div class="ws-empty" role="status">
+
+      <div class="ws-ticket-spinner"></div>
+
+      <h2>Loading ticket history</h2>
+
+      <p>
+        Please wait while we retrieve your workspace activity.
+      </p>
+
+    </div>
+
+  } @else if (loadError) {
+
+    <!-- ERROR STATE -->
+
+    <div class="ws-empty" role="alert">
+
+      <span>
+        <lucide-icon
+          name="alert-circle"
+          [size]="28">
+        </lucide-icon>
+      </span>
+
+      <h2>Unable to load history</h2>
+
+      <p>{{ loadError }}</p>
+
+      <button
+        type="button"
+        class="ws-button ws-secondary"
+        (click)="loadHistory()">
+
+        Retry
+
+      </button>
+
+    </div>
+
+  } @else {
+
+  <!-- FILTERS -->
+
+  <div class="ws-filter-bar ws-history-filters">
+
+    <div class="ws-search">
+
+      <lucide-icon
+        name="search"
+        [size]="17">
+      </lucide-icon>
+
+      <input
+        type="text"
+        aria-label="Search history"
+        placeholder="Search by ticket ID or subject..."
+        [(ngModel)]="search">
+
+    </div>
+
+
+    <!-- STATUS FILTER -->
+
+    <select
+      class="ws-select"
+      aria-label="Filter history by status"
+      [(ngModel)]="status">
+
+      <option value="">All statuses</option>
+
+      @for (item of statuses; track item) {
+
+        <option [value]="item">
+          {{ item }}
+        </option>
+
+      }
+
+    </select>
+
+
+    <!-- ACTIVITY FILTER -->
+
+    <select
+      class="ws-select"
+      aria-label="Filter by activity"
+      [(ngModel)]="kind">
+
+      <option value="">All activity</option>
+
+      @for (activity of activityTypes; track activity.value) {
+
+        <option [value]="activity.value">
+          {{ activity.label }}
+        </option>
+
+      }
+
+    </select>
+
+  </div>
+
+
+  <!-- FILTER INFORMATION -->
+
+  <div class="ws-filter-meta">
+
+    <span>
+
+      {{ events.length }}
+      {{ events.length === 1 ? 'update' : 'updates' }}
+
+      across
+
+      {{ filteredTickets.length }}
+      {{ filteredTickets.length === 1 ? 'ticket' : 'tickets' }}
+
+    </span>
+
+    <div>
+
+      <label for="history-date">
+        Tickets created from
+      </label>
+
+      <input
+        id="history-date"
+        type="date"
+        [(ngModel)]="date">
+
+      @if (hasFilters) {
+
+        <button
+          type="button"
+          class="ws-text-link"
+          (click)="clearFilters()">
+
+          Clear filters
+
+        </button>
+
+      }
+
+    </div>
+
+  </div>
+
+
+  <!-- ACTIVITY TIMELINE -->
+
+  @if (events.length > 0) {
+
+    <ol class="ws-timeline">
+
+      @for (event of events; track $index) {
+
+        <li>
+
+          <span
+            class="ws-event-icon"
+            [ngClass]="eventClass(event)">
+
+            <lucide-icon
+              [name]="eventIcon(event)"
+              [size]="15">
+            </lucide-icon>
+
+          </span>
+
+          <div>
+
+            <div class="ws-event-title">
+
+              <strong>
+                {{ event.title }}
+              </strong>
+
+              <time [attr.datetime]="event.date">
+
+                {{ event.date | date:'MMM d, yyyy · HH:mm' }}
+
+              </time>
+
+            </div>
+
+            <a
+              class="ws-event-ticket"
+              [routerLink]="['/user/tickets', event.ticketId]">
+
+              {{ event.ticketId }} · {{ event.subject }}
+
+            </a>
+
+            <p>
+              {{ event.detail || event.description }}
+            </p>
+
+          </div>
+
+        </li>
+
+      }
+
+    </ol>
+
+  } @else {
+
+    <!-- EMPTY STATE -->
+
+    <div class="ws-empty">
+
+      <span>
+
+        <lucide-icon
+          [name]="hasFilters ? 'search-x' : 'history'"
+          [size]="27">
+        </lucide-icon>
+
+      </span>
+
+      <h2>
+
+        {{ hasFilters
+          ? 'No activity found'
+          : 'No ticket activity yet' }}
+
+      </h2>
+
+      <p>
+
+        {{ hasFilters
+          ? 'No ticket updates match these filters. Try another search.'
+          : 'Your ticket updates, interventions and resolutions will appear here.' }}
+
+      </p>
+
+      @if (hasFilters) {
+
+        <button
+          type="button"
+          class="ws-button ws-secondary"
+          (click)="clearFilters()">
+
+          Clear filters
+
+        </button>
+
+      } @else {
+
+        <a
+          routerLink="/user/tickets"
+          class="ws-button ws-primary">
+
+          <lucide-icon
+            name="ticket"
+            [size]="16">
+          </lucide-icon>
+
+          View My Tickets
+
+        </a>
+
+      }
+
+    </div>
+
+  }
+
+  }
+
+</section>

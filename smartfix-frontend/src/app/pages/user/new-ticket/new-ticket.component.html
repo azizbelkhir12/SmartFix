@@ -1,0 +1,280 @@
+<!-- BACK LINK -->
+
+<a routerLink="/user/tickets" class="ws-back-link">
+  <lucide-icon name="arrow-left" [size]="15"></lucide-icon>
+
+  Back to My Tickets
+</a>
+
+<!-- PAGE HEADING -->
+
+<div class="ws-page-heading">
+  <div>
+    <h1>Let's get it sorted</h1>
+
+    <p>
+      Tell us what's getting in your way. Our IT team will take it from here.
+    </p>
+  </div>
+</div>
+
+<div class="ws-form-layout">
+  <!-- CREATE TICKET FORM -->
+
+  <section class="ws-card">
+    <div class="ws-card-heading">
+      <div>
+        <h2>New support request</h2>
+
+        <p>A few details help us find the right solution faster.</p>
+      </div>
+
+      <span class="ws-form-card-icon">
+        <lucide-icon name="ticket" [size]="20"></lucide-icon>
+      </span>
+    </div>
+
+    <form
+      class="ws-form"
+      [formGroup]="ticketForm"
+      (ngSubmit)="submit()"
+      novalidate
+    >
+      <!-- SUBJECT -->
+
+      <div class="ws-field">
+        <label for="subject"> Ticket subject <span>*</span> </label>
+
+        <input
+          id="subject"
+          type="text"
+          formControlName="subject"
+          placeholder="A short summary of the problem"
+          maxlength="160"
+          [attr.aria-invalid]="isInvalid('subject')"
+        />
+
+        @if (isInvalid("subject")) {
+          <p class="ws-field-error" role="alert">
+            Please enter a valid ticket subject.
+          </p>
+        }
+
+        <small>
+          Be specific. For example, "Unable to connect to office VPN".
+        </small>
+      </div>
+
+      <!-- CATEGORY AND PRIORITY -->
+
+      <div class="ws-form-row">
+        <div class="ws-field">
+          <label for="category"> Category <span>*</span> </label>
+
+          <select id="category" formControlName="category" class="ws-select">
+            <option value="" disabled>
+              {{
+                categoriesLoading
+                  ? "Loading categories..."
+                  : "Select a category"
+              }}
+            </option>
+
+            @for (category of categories; track category.id) {
+              <option [value]="category.id">
+                {{ category.name }}
+              </option>
+            }
+          </select>
+
+          @if (categoriesError) {
+            <p class="ws-field-error" role="alert">
+              {{ categoriesError }}
+            </p>
+
+            <button
+              type="button"
+              class="ws-text-link"
+              (click)="loadCategories()"
+            >
+              Retry
+            </button>
+          }
+
+          @if (isInvalid("category")) {
+            <p class="ws-field-error" role="alert">Please select a category.</p>
+          }
+
+          @if (!categories.length) {
+            <small> Categories will be loaded from the server. </small>
+          }
+        </div>
+
+        <div class="ws-field">
+          <label for="priority"> Priority <span>*</span> </label>
+
+          <select
+            id="priority"
+            class="ws-select"
+            formControlName="priority"
+            [attr.aria-invalid]="isInvalid('priority')"
+          >
+            @for (priority of priorities; track priority) {
+              <option [value]="priority">
+                {{ priority }}
+              </option>
+            }
+          </select>
+
+          @if (isInvalid("priority")) {
+            <p class="ws-field-error" role="alert">Please select a priority.</p>
+          }
+        </div>
+      </div>
+
+      <!-- DESCRIPTION -->
+
+      <div class="ws-field">
+        <label for="description"> What's happening? <span>*</span> </label>
+
+        <textarea
+          id="description"
+          rows="7"
+          maxlength="5000"
+          formControlName="description"
+          placeholder="Describe the issue, when it started, and what you've already tried. Include any error messages you're seeing."
+          [attr.aria-invalid]="isInvalid('description')"
+        >
+        </textarea>
+
+        @if (isInvalid("description")) {
+          <p class="ws-field-error" role="alert">
+            Please provide a description of your problem.
+          </p>
+        }
+
+        <div class="ws-field-hint">
+          <small>
+            Please don't include passwords or sensitive information.
+          </small>
+
+          <small> {{ descriptionLength | number }}/5,000 </small>
+        </div>
+      </div>
+
+      <!-- VALIDATION MESSAGE -->
+
+      @if (submitError) {
+        <div class="ws-submit-error" role="alert">
+          <lucide-icon name="alert-circle" [size]="18"> </lucide-icon>
+
+          {{ submitError }}
+        </div>
+      }
+      <!-- FORM ACTIONS -->
+
+      <div class="ws-form-actions">
+        <span>
+          <lucide-icon name="shield-check" [size]="15"> </lucide-icon>
+
+          Your support request
+        </span>
+
+        <div>
+          <a routerLink="/user/tickets" class="ws-button ws-secondary">
+            Cancel
+          </a>
+
+          <button
+            type="submit"
+            class="ws-button ws-primary"
+            [disabled]="isSubmitting || categoriesLoading || !!categoriesError"
+          >
+            @if (isSubmitting) {
+              <span class="ws-spinner"></span>
+
+              Submitting ticket...
+            } @else {
+              <lucide-icon name="ticket" [size]="17"> </lucide-icon>
+
+              Submit Ticket
+
+              <lucide-icon name="arrow-right" [size]="16"> </lucide-icon>
+            }
+          </button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- RIGHT GUIDANCE PANEL -->
+
+  <aside class="ws-form-aside">
+    <section class="ws-card ws-guidance">
+      <span class="ws-guidance-icon">
+        <lucide-icon name="lightbulb" [size]="21"> </lucide-icon>
+      </span>
+
+      <h2>A good description goes a long way</h2>
+
+      <p>Help us help you. Include these details in your request:</p>
+
+      <ul>
+        <li>
+          <lucide-icon name="check" [size]="16"></lucide-icon>
+          What you were trying to do
+        </li>
+
+        <li>
+          <lucide-icon name="check" [size]="16"></lucide-icon>
+          What happened instead
+        </li>
+
+        <li>
+          <lucide-icon name="check" [size]="16"></lucide-icon>
+          Any error messages
+        </li>
+
+        <li>
+          <lucide-icon name="check" [size]="16"></lucide-icon>
+          Steps you've already tried
+        </li>
+      </ul>
+    </section>
+
+    <!-- PRIORITY GUIDE -->
+
+    <section class="ws-priority-guide">
+      <h3>Choosing a priority</h3>
+
+      <p>
+        <strong>Low</strong>
+        A question or small inconvenience.
+      </p>
+
+      <p>
+        <strong>Medium</strong>
+        A problem with a workaround.
+      </p>
+
+      <p>
+        <strong>High</strong>
+        You're blocked from important work.
+      </p>
+
+      <p>
+        <strong>Urgent</strong>
+        Critical work is completely stopped.
+      </p>
+    </section>
+
+    <div class="ws-aside-note">
+      <lucide-icon name="clock-3" [size]="16"></lucide-icon>
+
+      <p>
+        Once submitted, you can track every update in
+        <strong>My Tickets</strong>.
+      </p>
+    </div>
+  </aside>
+</div>

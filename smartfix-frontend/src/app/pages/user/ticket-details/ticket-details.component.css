@@ -1,0 +1,214 @@
+.ws-ticket-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: ticket-spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes ticket-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ws-detail-main,
+.ws-detail-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.ws-ticket-progress {
+  margin-bottom: 24px;
+}
+
+.ws-progress-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 24px 0 12px;
+}
+
+.ws-progress-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.ws-progress-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: calc(50% + 25px);
+  width: calc(100% - 50px);
+  height: 2px;
+  background: #e2e8f0;
+}
+
+.ws-progress-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.ws-progress-step strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ws-progress-step.is-current {
+  color: #2563eb;
+}
+
+.ws-progress-step.is-current .ws-progress-icon {
+  background: #eff6ff;
+  border-color: #2563eb;
+}
+
+.ws-progress-step.is-complete {
+  color: #059669;
+}
+
+.ws-progress-step.is-complete .ws-progress-icon {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.ws-progress-step.is-complete::after {
+  background: #10b981;
+}
+
+.ws-description {
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #475569;
+}
+
+.ws-ticket-info {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.ws-ticket-info > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ws-ticket-info > div:last-child {
+  border-bottom: none;
+}
+
+.ws-ticket-info dt {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.ws-ticket-info dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.ws-technician {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.ws-technician > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ws-technician small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.ws-resolution {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.ws-resolution p {
+  margin: 0;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.ws-interventions {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ws-intervention {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ws-intervention + .ws-intervention {
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.ws-intervention-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ws-intervention-meta small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.ws-intervention p {
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+  .ws-progress-step strong {
+    font-size: 10px;
+  }
+
+  .ws-progress-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ws-progress-step:not(:last-child)::after {
+    top: 16px;
+  }
+}

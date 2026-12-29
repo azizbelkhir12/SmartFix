@@ -57,6 +57,11 @@ public class Ticket {
 
     private boolean overdue = false;
 
+    @Column(columnDefinition = "TEXT")
+    private String resolution;
+
+    private LocalDateTime resolvedAt;
+
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();

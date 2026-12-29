@@ -1,0 +1,365 @@
+<div class="ws-app"
+     [class.ws-collapsed]="collapsed">
+
+  <a class="ws-skip" href="#workspace-content">
+    Skip to content
+  </a>
+
+  <!-- REUSABLE SIDEBAR CONTENT -->
+
+  <ng-template #navigation>
+
+    <div class="ws-sidebar-brand">
+
+      <a routerLink="/user/dashboard"
+         class="ws-brand">
+
+        <lucide-icon name="zap" [size]="23">
+        </lucide-icon>
+
+        <strong>Smart<span>Fix.</span></strong>
+
+      </a>
+
+      <span class="ws-workspace-tag">
+        EMPLOYEE WORKSPACE
+      </span>
+
+    </div>
+
+    <div class="ws-nav-label">WORKSPACE</div>
+
+    <nav aria-label="Employee workspace">
+
+      @for (item of navItems; track item.to) {
+
+        <a
+          [routerLink]="item.to"
+          class="ws-nav-link"
+          [class.is-active]="isActive(item.to)"
+          [attr.aria-current]="
+            isActive(item.to) ? 'page' : null
+          "
+          [attr.title]="collapsed ? item.title : null">
+
+          <lucide-icon
+            [name]="item.icon"
+            [size]="18">
+          </lucide-icon>
+
+          <span>{{ item.title }}</span>
+
+        </a>
+
+      }
+
+    </nav>
+
+    <div class="ws-sidebar-bottom">
+
+      <div class="ws-help">
+
+        <span class="ws-help-icon">
+          <lucide-icon name="headphones" [size]="19">
+          </lucide-icon>
+        </span>
+
+        <strong>A little help goes a long way.</strong>
+
+        <p>
+          Our IT team is here to keep your workday moving.
+        </p>
+
+        <a routerLink="/user/tickets/new">
+
+          Get support
+
+          <lucide-icon name="chevron-right" [size]="14">
+          </lucide-icon>
+
+        </a>
+
+      </div>
+
+      <button
+        type="button"
+        class="ws-nav-link"
+        title="Logout"
+        (click)="logout()">
+
+        <lucide-icon name="log-out" [size]="18">
+        </lucide-icon>
+
+        <span>Logout</span>
+
+      </button>
+
+      <div class="ws-sidebar-user">
+
+        <span class="ws-avatar">
+          {{ initials }}
+        </span>
+
+        <div>
+
+          <strong>
+            {{ profile?.firstName }}
+            {{ profile?.lastName }}
+          </strong>
+
+          <small>Employee</small>
+
+        </div>
+
+        <span class="ws-online"></span>
+
+      </div>
+
+    </div>
+
+  </ng-template>
+
+
+  <!-- DESKTOP SIDEBAR -->
+
+  <aside class="ws-sidebar">
+
+    <ng-container
+      *ngTemplateOutlet="navigation">
+    </ng-container>
+
+  </aside>
+
+
+  <!-- MAIN WORKSPACE -->
+
+  <div class="ws-main">
+
+    <!-- TOPBAR -->
+
+    <header class="ws-topbar">
+
+      <div class="ws-topbar-left">
+
+        <button
+          type="button"
+          class="ws-icon-button ws-desktop-toggle"
+          [attr.aria-label]="
+            collapsed ? 'Expand sidebar' : 'Collapse sidebar'
+          "
+          (click)="toggleSidebar()">
+
+          <lucide-icon
+            [name]="collapsed
+              ? 'panel-left-open'
+              : 'panel-left-close'"
+            [size]="19">
+          </lucide-icon>
+
+        </button>
+
+        <button
+          type="button"
+          class="ws-icon-button ws-mobile-toggle"
+          aria-label="Open navigation"
+          (click)="mobileOpen = true">
+
+          <lucide-icon name="menu" [size]="21">
+          </lucide-icon>
+
+        </button>
+
+        <nav
+          aria-label="Breadcrumb"
+          class="ws-breadcrumb">
+
+          <a routerLink="/user/dashboard">
+            Workspace
+          </a>
+
+          <lucide-icon name="chevron-right" [size]="13">
+          </lucide-icon>
+
+          <span aria-current="page">
+            {{ title }}
+          </span>
+
+        </nav>
+
+      </div>
+
+
+      <!-- TOPBAR RIGHT -->
+
+      <div class="ws-topbar-right">
+
+        <!-- NOTIFICATIONS -->
+
+        <div class="ws-popover-anchor">
+
+          <button
+            type="button"
+            class="ws-icon-button ws-notification-button"
+            aria-label="Notifications"
+            [attr.aria-expanded]="notificationsOpen"
+            (click)="toggleNotifications()">
+
+            <lucide-icon name="bell" [size]="19">
+            </lucide-icon>
+
+          </button>
+
+          @if (notificationsOpen) {
+
+            <div class="ws-notifications ws-popover">
+
+              <div>
+                <strong>Notifications</strong>
+              </div>
+
+              <p>
+                Notifications are not available yet.
+              </p>
+
+            </div>
+
+          }
+
+        </div>
+
+        <div class="ws-topbar-divider"></div>
+
+
+        <!-- USER MENU -->
+
+        <div class="ws-popover-anchor">
+
+          <button
+            type="button"
+            class="ws-user-menu"
+            aria-label="Open user menu"
+            [attr.aria-expanded]="userMenuOpen"
+            (click)="toggleUserMenu()">
+
+            <span class="ws-avatar">
+              {{ initials }}
+            </span>
+
+            <lucide-icon name="chevron-down" [size]="13">
+            </lucide-icon>
+
+          </button>
+
+          @if (userMenuOpen) {
+
+            <div class="ws-user-dropdown ws-popover">
+
+              <div class="ws-dropdown-heading">
+
+                <strong>
+                  {{ profile?.firstName }}
+                  {{ profile?.lastName }}
+                </strong>
+
+                <p>{{ profile?.email }}</p>
+
+              </div>
+
+              <hr />
+
+              <a routerLink="/user/profile">
+
+                <lucide-icon name="user-round" [size]="16">
+                </lucide-icon>
+
+                My Profile
+
+              </a>
+
+              <a routerLink="/user/tickets">
+
+                <lucide-icon name="ticket" [size]="16">
+                </lucide-icon>
+
+                My Tickets
+
+              </a>
+
+              <hr />
+
+              <button type="button" (click)="logout()">
+
+                <lucide-icon name="log-out" [size]="16">
+                </lucide-icon>
+
+                Logout
+
+              </button>
+
+            </div>
+
+          }
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <!-- DYNAMIC PAGE CONTENT -->
+
+    <main id="workspace-content" class="ws-content">
+
+      <router-outlet></router-outlet>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="ws-footer">
+
+      <span>
+        © {{ year }} SmartFix.
+        A better workday starts here.
+      </span>
+
+    </footer>
+
+  </div>
+
+
+  <!-- MOBILE SIDEBAR -->
+
+  @if (mobileOpen) {
+
+    <div
+      class="ws-mobile-overlay"
+      (click)="mobileOpen = false">
+    </div>
+
+    <aside
+      class="ws-mobile-sidebar"
+      aria-label="Mobile workspace navigation">
+
+      <button
+        type="button"
+        class="ws-icon-button ws-mobile-close"
+        aria-label="Close navigation"
+        (click)="mobileOpen = false">
+
+        <lucide-icon name="x" [size]="21">
+        </lucide-icon>
+
+      </button>
+
+      <ng-container
+        *ngTemplateOutlet="navigation">
+      </ng-container>
+
+    </aside>
+
+  }
+
+</div>

@@ -1,0 +1,607 @@
+<!-- BACK LINK -->
+
+<a routerLink="/user/tickets" class="ws-back-link">
+
+  <lucide-icon name="arrow-left" [size]="15"></lucide-icon>
+
+  Back to My Tickets
+
+</a>
+
+
+@if (loading) {
+
+  <!-- LOADING STATE -->
+
+  <section class="ws-card" role="status">
+
+    <div class="ws-empty">
+
+      <div class="ws-ticket-spinner"></div>
+
+      <h2>Loading ticket details</h2>
+
+      <p>
+        Please wait while we retrieve your support request.
+      </p>
+
+    </div>
+
+  </section>
+
+} @else if (loadError) {
+
+  <!-- ERROR STATE -->
+
+  <section class="ws-card" role="alert">
+
+    <div class="ws-empty">
+
+      <span>
+        <lucide-icon
+          name="alert-circle"
+          [size]="28">
+        </lucide-icon>
+      </span>
+
+      <h2>Unable to load ticket</h2>
+
+      <p>{{ loadError }}</p>
+
+      @if (errorStatus !== 401) {
+
+        <button
+          type="button"
+          class="ws-button ws-secondary"
+          (click)="loadTicket()">
+
+          Retry
+
+        </button>
+
+      }
+
+    </div>
+
+  </section>
+
+} @else {
+
+@if (ticket; as t) {
+
+  <!-- PAGE HEADING -->
+
+  <div class="ws-page-heading">
+
+    <div>
+
+      <div class="ws-eyebrow">
+        SUPPORT REQUEST · {{ t.id }}
+      </div>
+
+      <h1>{{ t.subject }}</h1>
+
+      <p>
+        Created on {{ t.created | date:'MMMM d, yyyy' }}
+      </p>
+
+    </div>
+
+    <div class="ws-heading-actions">
+
+      <span
+        class="ws-badge"
+        [ngClass]="statusClass(t.status)">
+
+        <lucide-icon
+          [name]="isResolved ? 'circle-check' : 'clock-3'"
+          [size]="14">
+        </lucide-icon>
+
+        {{ t.status }}
+
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <!-- TICKET PROGRESS -->
+
+  <section class="ws-card ws-ticket-progress">
+
+    <div class="ws-card-heading">
+
+      <div>
+
+        <h2>Request progress</h2>
+
+        <p>Follow your request from start to finish.</p>
+
+      </div>
+
+    </div>
+
+    <div class="ws-progress-steps">
+
+      @for (step of steps; track step.title) {
+
+        <div
+          class="ws-progress-step"
+          [class.is-complete]="$index < currentStep"
+          [class.is-current]="$index === currentStep">
+
+          <span class="ws-progress-icon">
+
+            <lucide-icon
+              [name]="$index < currentStep ? 'check' : step.icon"
+              [size]="19">
+            </lucide-icon>
+
+          </span>
+
+          <strong>{{ step.title }}</strong>
+
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+
+  <div class="ws-detail-layout">
+
+    <!-- LEFT COLUMN -->
+
+    <div class="ws-detail-main">
+
+      <!-- DESCRIPTION -->
+
+      <section class="ws-card">
+
+        <div class="ws-card-heading">
+
+          <div>
+
+            <h2>Problem description</h2>
+
+            <p>Details provided in your support request.</p>
+
+          </div>
+
+          <lucide-icon
+            name="file-text"
+            [size]="20">
+          </lucide-icon>
+
+        </div>
+
+        <p class="ws-description">
+          {{ t.description }}
+        </p>
+
+      </section>
+
+
+      <!-- INTERVENTION -->
+
+      <section class="ws-card">
+
+        <div class="ws-card-heading">
+
+          <div>
+
+            <h2>Intervention details</h2>
+
+            <p>Work carried out by your IT team.</p>
+
+          </div>
+
+          <lucide-icon name="wrench" [size]="20"></lucide-icon>
+
+        </div>
+
+        @if (t.interventions.length) {
+
+          <div class="ws-interventions">
+
+            @for (intervention of t.interventions; track intervention.id) {
+
+              <div class="ws-intervention">
+
+                <div class="ws-intervention-meta">
+
+                  <span class="ws-date-label">
+
+                    <lucide-icon
+                      name="calendar-days"
+                      [size]="14">
+                    </lucide-icon>
+
+                    {{ intervention.date | date:'MMM d, yyyy' }}
+
+                  </span>
+
+                  @if (intervention.technician; as technician) {
+
+                    <small>
+                      {{ technician.firstName }} {{ technician.lastName }}
+                    </small>
+
+                  }
+
+                </div>
+
+                <p>{{ intervention.description }}</p>
+
+              </div>
+
+            }
+
+          </div>
+
+        } @else {
+
+          <div class="ws-info-note">
+
+            <lucide-icon name="clock-3" [size]="18"></lucide-icon>
+
+            No intervention has been recorded yet.
+
+          </div>
+
+        }
+
+      </section>
+
+
+      <!-- RESOLUTION -->
+
+      <section class="ws-card">
+
+        <div class="ws-card-heading">
+
+          <div>
+
+            <h2>Resolution</h2>
+
+            <p>How your issue was addressed.</p>
+
+          </div>
+
+          <lucide-icon
+            name="circle-check"
+            [size]="20">
+          </lucide-icon>
+
+        </div>
+
+        @if (t.resolution) {
+
+          <div class="ws-resolution">
+
+            <lucide-icon
+              name="circle-check"
+              [size]="20">
+            </lucide-icon>
+
+            <p>{{ t.resolution }}</p>
+
+          </div>
+
+        } @else {
+
+          <div class="ws-info-note">
+
+            <lucide-icon
+              name="circle-help"
+              [size]="18">
+            </lucide-icon>
+
+            Resolution details are not available yet.
+
+          </div>
+
+        }
+
+      </section>
+
+
+      <!-- ACTIVITY TIMELINE -->
+
+      <section class="ws-card">
+
+        <div class="ws-card-heading">
+
+          <div>
+
+            <h2>Ticket activity</h2>
+
+            <p>Every update, in one place.</p>
+
+          </div>
+
+          <lucide-icon name="history" [size]="20"></lucide-icon>
+
+        </div>
+
+        <ol class="ws-timeline">
+
+          @for (event of events; track $index) {
+
+            <li>
+
+              <span
+                class="ws-event-icon"
+                [ngClass]="'ws-event-' + (event.kind || 'created')">
+
+                <lucide-icon
+                  [name]="eventIcon(event)"
+                  [size]="15">
+                </lucide-icon>
+
+              </span>
+
+              <div>
+
+                <div class="ws-event-title">
+
+                  <strong>{{ event.title }}</strong>
+
+                  <time>
+                    {{ event.date | date:'MMM d, yyyy · HH:mm' }}
+                  </time>
+
+                </div>
+
+                <p>
+                  {{ event.detail || event.description }}
+                </p>
+
+              </div>
+
+            </li>
+
+          } @empty {
+
+            <p class="ws-empty-text">
+              No activity recorded yet.
+            </p>
+
+          }
+
+        </ol>
+
+      </section>
+
+    </div>
+
+
+    <!-- RIGHT COLUMN -->
+
+    <aside class="ws-detail-aside">
+
+      <!-- TICKET INFORMATION -->
+
+      <section class="ws-card">
+
+        <div class="ws-card-heading">
+
+          <h2>Ticket information</h2>
+
+          <lucide-icon name="ticket" [size]="19"></lucide-icon>
+
+        </div>
+
+        <dl class="ws-ticket-info">
+
+          <div>
+
+            <dt>Ticket reference</dt>
+            <dd>{{ t.id }}</dd>
+
+          </div>
+
+          <div>
+
+            <dt>Status</dt>
+
+            <dd>
+
+              <span
+                class="ws-badge"
+                [ngClass]="statusClass(t.status)">
+
+                {{ t.status }}
+
+              </span>
+
+            </dd>
+
+          </div>
+
+          <div>
+
+            <dt>Priority</dt>
+
+            <dd>
+
+              <span
+                class="ws-priority"
+                [ngClass]="priorityClass(t.priority)">
+
+                <span class="ws-priority-bars">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </span>
+
+                {{ t.priority }}
+
+              </span>
+
+            </dd>
+
+          </div>
+
+          <div>
+
+            <dt>Category</dt>
+            <dd>{{ t.category }}</dd>
+
+          </div>
+
+          <div>
+
+            <dt>Created</dt>
+            <dd>{{ t.created | date:'MMM d, yyyy' }}</dd>
+
+          </div>
+
+          <div>
+
+            <dt>Updated</dt>
+            <dd>{{ t.updated | date:'MMM d, yyyy' }}</dd>
+
+          </div>
+
+        </dl>
+
+      </section>
+
+
+      <!-- ASSIGNED TECHNICIAN -->
+
+      <section class="ws-card">
+
+        <div class="ws-card-heading">
+
+          <div>
+
+            <h2>Assigned technician</h2>
+
+            <p>Your IT support contact.</p>
+
+          </div>
+
+        </div>
+
+        @if (t.technician; as technician) {
+
+          <div class="ws-technician">
+
+            <span class="ws-avatar">
+              {{ technicianInitials }}
+            </span>
+
+            <div>
+
+              <strong>
+                {{ technician.firstName }}
+                {{ technician.lastName }}
+              </strong>
+
+              <small>IT Support Technician</small>
+
+            </div>
+
+          </div>
+
+          <a
+            class="ws-text-link"
+            [href]="'mailto:' + technician.email">
+
+            <lucide-icon name="mail" [size]="15"></lucide-icon>
+
+            {{ technician.email }}
+
+          </a>
+
+        } @else {
+
+          <div class="ws-info-note">
+
+            <lucide-icon name="user-round" [size]="18"></lucide-icon>
+
+            A technician has not been assigned yet.
+
+          </div>
+
+        }
+
+      </section>
+
+
+      <!-- HELP CARD -->
+
+      <section class="ws-card ws-guidance">
+
+        <span class="ws-guidance-icon">
+
+          <lucide-icon name="headphones" [size]="21"></lucide-icon>
+
+        </span>
+
+        <h2>We're here to help</h2>
+
+        <p>
+          Experiencing another issue?
+          You can create a new support request at any time.
+        </p>
+
+        <a
+          routerLink="/user/tickets/new"
+          class="ws-button ws-secondary">
+
+          <lucide-icon name="plus" [size]="16"></lucide-icon>
+
+          Create another ticket
+
+        </a>
+
+      </section>
+
+    </aside>
+
+  </div>
+
+} @else {
+
+  <!-- TICKET NOT AVAILABLE -->
+
+  <section class="ws-card">
+
+    <div class="ws-empty">
+
+      <span>
+
+        <lucide-icon name="search-x" [size]="30"></lucide-icon>
+
+      </span>
+
+      <h2>Ticket unavailable</h2>
+
+      <p>
+        Ticket {{ ticketId }} is not available in your workspace.
+      </p>
+
+      <a
+        routerLink="/user/tickets"
+        class="ws-button ws-primary">
+
+        <lucide-icon name="arrow-left" [size]="16"></lucide-icon>
+
+        Back to My Tickets
+
+      </a>
+
+    </div>
+
+  </section>
+
+}
+
+}

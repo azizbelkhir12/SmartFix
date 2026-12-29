@@ -1,0 +1,655 @@
+<!-- ================= PAGE HEADING ================= -->
+
+<div class="ws-page-heading">
+
+  <div>
+    <span class="ws-eyebrow">
+      YOUR WORKDAY, SIMPLIFIED
+    </span>
+
+    <h1>Welcome back, {{ firstName }}</h1>
+
+    <p>
+      A little less troubleshooting.
+      A lot more getting things done.
+    </p>
+  </div>
+
+  <a routerLink="/user/tickets/new"
+     class="ws-create-link">
+
+    <lucide-icon name="plus" [size]="18"></lucide-icon>
+
+    Create Ticket
+  </a>
+
+</div>
+
+
+<!-- ================= LOADING STATE ================= -->
+
+@if (loading) {
+
+  <div class="ws-empty" role="status">
+
+    <div class="ws-ticket-spinner"></div>
+
+    <h2>Loading your dashboard</h2>
+
+    <p>
+      Please wait while we retrieve your workspace statistics.
+    </p>
+
+  </div>
+
+} @else if (loadError) {
+
+  <!-- ERROR STATE -->
+
+  <div class="ws-empty" role="alert">
+
+    <span>
+      <lucide-icon
+        name="alert-circle"
+        [size]="28">
+      </lucide-icon>
+    </span>
+
+    <h2>Unable to load dashboard</h2>
+
+    <p>{{ loadError }}</p>
+
+    <button
+      type="button"
+      class="ws-button ws-secondary"
+      (click)="loadDashboard()">
+
+      Retry
+
+    </button>
+
+  </div>
+
+} @else {
+
+<!-- ================= OVERVIEW NOTE ================= -->
+
+<div class="ws-overview-note">
+
+  <span>
+    <lucide-icon
+      name="sparkles"
+      [size]="16">
+    </lucide-icon>
+
+    You’re in good hands.
+  </span>
+
+  <p>
+    {{ stats.progress }} requests are being worked on
+    by your IT team. We’ll keep you in the loop.
+  </p>
+
+  <a routerLink="/user/tickets"
+     [queryParams]="{ status: 'In Progress' }">
+
+    View updates
+
+    <lucide-icon
+      name="arrow-right"
+      [size]="14">
+    </lucide-icon>
+
+  </a>
+
+</div>
+
+
+<!-- ================= STATISTICS ================= -->
+
+<div class="ws-stats">
+
+  @for (card of statCards; track card.label) {
+
+    <a routerLink="/user/tickets"
+       [queryParams]="card.search"
+       class="ws-stat">
+
+      <div>
+
+        <span>{{ card.label }}</span>
+
+        <span
+          [class]="'ws-stat-icon ws-tone-' + card.kind">
+
+          <lucide-icon
+            [name]="card.icon"
+            [size]="19">
+          </lucide-icon>
+
+        </span>
+
+      </div>
+
+      <strong>{{ formatCount(card.value) }}</strong>
+
+      <p>
+
+        {{ card.note }}
+
+        <lucide-icon
+          name="arrow-up-right"
+          [size]="14">
+        </lucide-icon>
+
+      </p>
+
+    </a>
+
+  }
+
+</div>
+
+
+<!-- ================= CHARTS ================= -->
+
+<div class="ws-charts">
+
+  <!-- Ticket activity -->
+
+  <section class="ws-card">
+
+    <div class="ws-card-heading">
+
+      <div>
+        <h2>Ticket activity</h2>
+
+        <p>
+          A look at your support requests this month
+        </p>
+      </div>
+
+      <span class="ws-date-label">
+
+        <lucide-icon
+          name="calendar-days"
+          [size]="14">
+        </lucide-icon>
+
+        {{ monthLabel }}
+
+      </span>
+
+    </div>
+
+    <div class="ws-chart-legend">
+
+      <span>
+        <i class="ws-dot-blue"></i>
+        Created
+      </span>
+
+      <span>
+        <i class="ws-dot-green"></i>
+        Resolved
+      </span>
+
+    </div>
+
+    <svg
+      class="ws-activity-chart"
+      viewBox="0 0 620 200"
+      role="img"
+      aria-label="Monthly ticket activity">
+
+      <defs>
+
+        <linearGradient
+          id="ws-activity-fill"
+          x1="0"
+          y1="0"
+          x2="0"
+          y2="1">
+
+          <stop
+            offset="0%"
+            stop-color="var(--primary)"
+            stop-opacity=".12">
+          </stop>
+
+          <stop
+            offset="100%"
+            stop-color="var(--primary)"
+            stop-opacity="0">
+          </stop>
+
+        </linearGradient>
+
+      </defs>
+
+      @for (i of chartGrid; track i) {
+
+        <g>
+
+          <line
+            x1="45"
+            x2="580"
+            [attr.y1]="160 - i * 31.25"
+            [attr.y2]="160 - i * 31.25"
+            stroke="var(--border)"
+            stroke-dasharray="4 5">
+          </line>
+
+          <text
+            x="18"
+            [attr.y]="164 - i * 31.25">
+
+            {{ gridValue(i) }}
+
+          </text>
+
+        </g>
+
+      }
+
+      <polygon
+        [attr.points]="polygonPoints"
+        fill="url(#ws-activity-fill)">
+      </polygon>
+
+      <polyline
+        [attr.points]="points"
+        fill="none"
+        stroke="var(--primary)"
+        stroke-width="2.5"
+        stroke-linejoin="round">
+      </polyline>
+
+      <polyline
+        [attr.points]="resolvedPoints"
+        fill="none"
+        stroke="var(--success)"
+        stroke-width="2"
+        stroke-dasharray="5 4"
+        stroke-linejoin="round">
+      </polyline>
+
+      @for (d of chartData; track $index) {
+
+        <g>
+
+          <circle
+            [attr.cx]="45 + $index * 175"
+            [attr.cy]="chartY(d.created)"
+            r="4"
+            fill="var(--card)"
+            stroke="var(--primary)"
+            stroke-width="2">
+          </circle>
+
+          <text
+            [attr.x]="45 + $index * 175"
+            y="190"
+            text-anchor="middle">
+
+            {{ shortMonth }} {{ d.startDay }}
+
+          </text>
+
+        </g>
+
+      }
+
+    </svg>
+
+  </section>
+
+
+  <!-- Ticket status donut -->
+
+  <section class="ws-card ws-status-card">
+
+    <div class="ws-card-heading">
+
+      <div>
+        <h2>Ticket status</h2>
+        <p>Every request, accounted for</p>
+      </div>
+
+    </div>
+
+    <div
+      class="ws-status-donut"
+      [style.background]="donutBackground"
+      role="img"
+      [attr.aria-label]="
+        stats.open + ' open, ' +
+        stats.progress + ' in progress, ' +
+        stats.resolved + ' resolved or closed'
+      ">
+
+      <div>
+        <strong>{{ stats.total }}</strong>
+        <span>Total tickets</span>
+      </div>
+
+    </div>
+
+    <div class="ws-status-legend">
+
+      @for (group of groups; track group.name) {
+
+        <div>
+
+          <span>
+
+            <i [class]="'ws-dot-' + group.kind"></i>
+
+            {{ group.name }}
+
+          </span>
+
+          <strong>
+
+            {{ group.count }}
+
+            <small>
+              {{ percentage(group.count) }}%
+            </small>
+
+          </strong>
+
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+</div>
+
+
+<!-- ================= RECENT TICKETS ================= -->
+
+<section class="ws-card ws-recent-card">
+
+  <div class="ws-card-heading">
+
+    <div>
+
+      <h2>
+        Recent tickets
+
+        <span class="ws-count">
+          {{ stats.total }}
+        </span>
+      </h2>
+
+      <p>Your latest requests and where they stand</p>
+
+    </div>
+
+    <a routerLink="/user/tickets"
+       class="ws-text-link">
+
+      View all tickets
+
+      <lucide-icon
+        name="arrow-right"
+        [size]="15">
+      </lucide-icon>
+
+    </a>
+
+  </div>
+
+  @if (recentTickets.length) {
+
+    <div class="ws-table-wrapper">
+
+      <table class="ws-table">
+
+        <thead>
+
+          <tr>
+            <th>Ticket ID</th>
+            <th>Subject</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Action</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          @for (ticket of recentTickets; track ticket.id) {
+
+            <tr>
+
+              <td>{{ ticket.id }}</td>
+
+              <td>{{ ticket.subject }}</td>
+
+              <td>{{ ticket.category }}</td>
+
+              <td>
+
+                <span
+                  [class]="'ws-priority ws-priority-' +
+                  statusClass(ticket.priority)">
+
+                  {{ ticket.priority }}
+
+                </span>
+
+              </td>
+
+              <td>
+
+                <span
+                  [class]="'ws-status ws-status-' +
+                  statusClass(ticket.status)">
+
+                  {{ ticket.status }}
+
+                </span>
+
+              </td>
+
+              <td>
+                {{ ticket.created | date:'MMM d, yyyy' }}
+              </td>
+
+              <td>
+
+                <a
+                  [routerLink]="['/user/tickets', ticket.id]"
+                  class="ws-text-link"
+                  aria-label="View ticket details">
+
+                  <lucide-icon
+                    name="arrow-up-right"
+                    [size]="16">
+                  </lucide-icon>
+
+                </a>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  } @else {
+
+    <div class="ws-empty-state">
+
+      <lucide-icon
+        name="ticket"
+        [size]="36">
+      </lucide-icon>
+
+      <h3>No tickets yet</h3>
+
+      <p>Your support requests will appear here.</p>
+
+      <a routerLink="/user/tickets/new"
+         class="ws-create-link">
+
+        <lucide-icon
+          name="plus"
+          [size]="18">
+        </lucide-icon>
+
+        Create Ticket
+
+      </a>
+
+    </div>
+
+  }
+
+</section>
+
+
+<!-- ================= BOTTOM GRID ================= -->
+
+<div class="ws-bottom-grid">
+
+  <!-- Recent activity -->
+
+  <section class="ws-card">
+
+    <div class="ws-card-heading">
+
+      <h2>Recent activity</h2>
+
+      <a routerLink="/user/history"
+         class="ws-text-link">
+
+        View history
+
+        <lucide-icon
+          name="arrow-right"
+          [size]="14">
+        </lucide-icon>
+
+      </a>
+
+    </div>
+
+    <div class="ws-timeline">
+
+      @for (event of events; track event.id) {
+
+        <div class="ws-timeline-item">
+
+          <span class="ws-timeline-icon">
+
+            <lucide-icon
+              name="history"
+              [size]="16">
+            </lucide-icon>
+
+          </span>
+
+          <div>
+
+            <a [routerLink]="['/user/tickets', event.ticketId]">
+              <strong>{{ event.title }}</strong>
+            </a>
+
+            <p>{{ event.subject }}</p>
+
+            <small>
+              {{ event.date | date:'MMM d, yyyy · HH:mm' }}
+            </small>
+
+          </div>
+
+        </div>
+
+      } @empty {
+
+        <p class="ws-empty-text">
+          No recent activity.
+        </p>
+
+      }
+
+    </div>
+
+  </section>
+
+
+  <!-- Quick actions -->
+
+  <section class="ws-card">
+
+    <div class="ws-card-heading">
+
+      <div>
+        <h2>A shortcut to what you need</h2>
+        <p>Quick actions for your workspace</p>
+      </div>
+
+    </div>
+
+    <div class="ws-quick-actions">
+
+      @for (action of quickActions; track action.title) {
+
+        <a [routerLink]="action.to">
+
+          <span>
+
+            <lucide-icon
+              [name]="action.icon"
+              [size]="18">
+            </lucide-icon>
+
+          </span>
+
+          <div>
+
+            <strong>{{ action.title }}</strong>
+
+            <small>{{ action.description }}</small>
+
+          </div>
+
+          <lucide-icon
+            name="arrow-up-right"
+            [size]="16">
+          </lucide-icon>
+
+        </a>
+
+      }
+
+    </div>
+
+    <div class="ws-quick-footer">
+
+      <lucide-icon
+        name="headphones"
+        [size]="15">
+      </lucide-icon>
+
+      Support that keeps you moving.
+
+    </div>
+
+  </section>
+
+</div>

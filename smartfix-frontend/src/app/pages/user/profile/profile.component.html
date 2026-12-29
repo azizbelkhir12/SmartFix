@@ -1,0 +1,478 @@
+<!-- PAGE HEADING -->
+
+<div class="ws-page-heading">
+
+  <div>
+
+    <div class="ws-eyebrow">
+      MAKE YOURSELF AT HOME
+    </div>
+
+    <h1>My Profile</h1>
+
+    <p>
+      Your personal details and account preferences,
+      in one place.
+    </p>
+
+  </div>
+
+</div>
+
+
+<div class="ws-profile-layout">
+
+  <!-- LEFT PROFILE SUMMARY -->
+
+  <aside class="ws-card ws-profile-summary">
+
+    <span class="ws-profile-avatar">
+
+      @if (initials) {
+
+        {{ initials }}
+
+      } @else {
+
+        <lucide-icon
+          name="user-round"
+          [size]="32">
+        </lucide-icon>
+
+      }
+
+    </span>
+
+    <h2>{{ fullName || 'Employee' }}</h2>
+
+    <p>{{ profile?.email || 'No account information' }}</p>
+
+    <span class="ws-badge ws-status-open">
+
+      <lucide-icon
+        name="user-round"
+        [size]="13">
+      </lucide-icon>
+
+      Employee
+
+    </span>
+
+    <div>
+
+      <span>Account role</span>
+
+      <strong>
+        {{ profile?.role || 'Unavailable' }}
+      </strong>
+
+      <span>Workspace</span>
+
+      <strong>SmartFix</strong>
+
+    </div>
+
+    <small>
+
+      <lucide-icon
+        name="shield-check"
+        [size]="15">
+      </lucide-icon>
+
+      Employee workspace only
+
+    </small>
+
+  </aside>
+
+
+  <!-- RIGHT COLUMN -->
+
+  <div class="ws-profile-main">
+
+    <!-- PERSONAL INFORMATION -->
+
+    <section class="ws-card">
+
+      <div class="ws-card-heading">
+
+        <div>
+
+          <h2>Personal information</h2>
+
+          <p>Keep your details up to date.</p>
+
+        </div>
+
+        <lucide-icon
+          name="user-round"
+          [size]="19">
+        </lucide-icon>
+
+      </div>
+
+
+      <form
+        class="ws-form"
+        [formGroup]="profileForm"
+        (ngSubmit)="saveProfile()"
+        novalidate>
+
+
+        <div class="ws-form-row">
+
+          <!-- FIRST NAME -->
+
+          <div class="ws-field">
+
+            <label for="firstName">
+              First name
+            </label>
+
+            <input
+              id="firstName"
+              type="text"
+              formControlName="firstName"
+              autocomplete="given-name"
+              [attr.aria-invalid]="isProfileInvalid('firstName')">
+
+            @if (isProfileInvalid('firstName')) {
+
+              <p class="ws-field-error" role="alert">
+                Please enter your first name.
+              </p>
+
+            }
+
+          </div>
+
+
+          <!-- LAST NAME -->
+
+          <div class="ws-field">
+
+            <label for="lastName">
+              Last name
+            </label>
+
+            <input
+              id="lastName"
+              type="text"
+              formControlName="lastName"
+              autocomplete="family-name"
+              [attr.aria-invalid]="isProfileInvalid('lastName')">
+
+            @if (isProfileInvalid('lastName')) {
+
+              <p class="ws-field-error" role="alert">
+                Please enter your last name.
+              </p>
+
+            }
+
+          </div>
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div class="ws-field">
+
+          <label for="email">
+            Email address
+          </label>
+
+          <div class="ws-profile-email">
+
+            <lucide-icon
+              name="mail"
+              [size]="17">
+            </lucide-icon>
+
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              [attr.aria-invalid]="isProfileInvalid('email')">
+
+          </div>
+
+          @if (isProfileInvalid('email')) {
+
+            <p class="ws-field-error" role="alert">
+              Please enter a valid email address.
+            </p>
+
+          }
+
+        </div>
+
+
+        <!-- ACCOUNT ROLE -->
+
+        <div class="ws-field">
+
+          <label for="account-role">
+            Account role
+          </label>
+
+          <input
+            id="account-role"
+            formControlName="role"
+            readonly>
+
+          <small>
+            Your role is managed by your organization.
+          </small>
+
+        </div>
+
+
+        <!-- PROFILE MESSAGE -->
+
+        @if (profileMessage) {
+
+          <div class="ws-info-note" role="status">
+
+            <lucide-icon
+              name="alert-circle"
+              [size]="17">
+            </lucide-icon>
+
+            {{ profileMessage }}
+
+          </div>
+
+        }
+
+
+        <!-- SAVE BUTTON -->
+
+        <div class="ws-form-actions">
+
+          <span>
+
+            <lucide-icon
+              name="shield-check"
+              [size]="15">
+            </lucide-icon>
+
+            Your personal information
+
+          </span>
+
+          <button
+            type="submit"
+            class="ws-button ws-primary">
+
+            Save changes
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+
+    <!-- CHANGE PASSWORD -->
+
+    <section class="ws-card">
+
+      <div class="ws-card-heading">
+
+        <div>
+
+          <h2>Change password</h2>
+
+          <p>A little extra security for your account.</p>
+
+        </div>
+
+        <lucide-icon
+          name="lock-keyhole"
+          [size]="19">
+        </lucide-icon>
+
+      </div>
+
+
+      <form
+        class="ws-form"
+        [formGroup]="passwordForm"
+        (ngSubmit)="updatePassword()"
+        novalidate>
+
+
+        <div class="ws-info-note">
+
+          <lucide-icon
+            name="shield-check"
+            [size]="17">
+          </lucide-icon>
+
+          Password update is not connected yet.
+          Use test values only.
+
+        </div>
+
+
+        <!-- CURRENT PASSWORD -->
+
+        <div class="ws-field">
+
+          <label for="current">
+            Current password
+          </label>
+
+          <input
+            id="current"
+            [type]="showPasswords ? 'text' : 'password'"
+            formControlName="current"
+            autocomplete="current-password"
+            placeholder="Enter your current password"
+            [attr.aria-invalid]="isPasswordInvalid('current')">
+
+          @if (isPasswordInvalid('current')) {
+
+            <p class="ws-field-error" role="alert">
+              Current password is required.
+            </p>
+
+          }
+
+        </div>
+
+
+        <!-- NEW PASSWORD -->
+
+        <div class="ws-field">
+
+          <label for="password">
+            New password
+          </label>
+
+          <input
+            id="password"
+            [type]="showPasswords ? 'text' : 'password'"
+            formControlName="password"
+            autocomplete="new-password"
+            placeholder="At least 8 characters"
+            [attr.aria-invalid]="isPasswordInvalid('password')">
+
+          @if (isPasswordInvalid('password')) {
+
+            <p class="ws-field-error" role="alert">
+              Password must contain at least 8 characters.
+            </p>
+
+          }
+
+        </div>
+
+
+        <!-- CONFIRM PASSWORD -->
+
+        <div class="ws-field">
+
+          <label for="confirm">
+            Confirm new password
+          </label>
+
+          <input
+            id="confirm"
+            [type]="showPasswords ? 'text' : 'password'"
+            formControlName="confirm"
+            autocomplete="new-password"
+            placeholder="Confirm your new password"
+            [attr.aria-invalid]="isPasswordInvalid('confirm') || passwordMismatch">
+
+          @if (isPasswordInvalid('confirm')) {
+
+            <p class="ws-field-error" role="alert">
+              Please confirm your password.
+            </p>
+
+          } @else if (passwordMismatch) {
+
+            <p class="ws-field-error" role="alert">
+              Passwords do not match.
+            </p>
+
+          }
+
+        </div>
+
+
+        <!-- PASSWORD VISIBILITY -->
+
+        <button
+          type="button"
+          class="ws-text-link"
+          (click)="togglePasswords()">
+
+          <lucide-icon
+            [name]="showPasswords ? 'eye-off' : 'eye'"
+            [size]="15">
+          </lucide-icon>
+
+          {{ showPasswords
+            ? 'Hide passwords'
+            : 'Show passwords' }}
+
+        </button>
+
+
+        <!-- PASSWORD MESSAGE -->
+
+        @if (passwordMessage) {
+
+          <div class="ws-info-note" role="status">
+
+            <lucide-icon
+              name="alert-circle"
+              [size]="17">
+            </lucide-icon>
+
+            {{ passwordMessage }}
+
+          </div>
+
+        }
+
+
+        <!-- PASSWORD ACTIONS -->
+
+        <div class="ws-form-actions">
+
+          <span>
+
+            <lucide-icon
+              name="lock-keyhole"
+              [size]="14">
+            </lucide-icon>
+
+            Keep your account secure.
+
+          </span>
+
+          <button
+            class="ws-button ws-primary"
+            type="submit">
+
+            Update password
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </div>
+
+</div>
